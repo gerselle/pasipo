@@ -110,7 +110,7 @@ async function getViewedUser(viewed_user, current_user){
 
 // User daily album info
 async function pullUserAlbums(user){
-    const albums = await query("SELECT * FROM pasipo WHERE user_id = $1", [user.user_id]);
+    const albums = await query("SELECT album_id, to_char(date, 'YYYY-MM-DD') AS date FROM pasipo WHERE user_id = $1", [user.user_id]);
     return albums.rows;
 }
 

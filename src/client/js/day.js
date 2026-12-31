@@ -326,7 +326,7 @@ async function addAlbum(album){
         action: "add",
         data: {
           id: album.id,
-          date:  dayjs(SELECTED_DATE)
+          date:  dayjs(SELECTED_DATE).format("YYYY-MM-DD")
               }
         })
       });
@@ -346,7 +346,7 @@ async function sendAlbumUpdate(){
       action: "update",
       data: {
         id: SELECTED_ALBUM.id,
-        date:  dayjs(SELECTED_DATE)
+        date:  dayjs(SELECTED_DATE).format("YYYY-MM-DD")
       }
     })
     })
@@ -366,7 +366,7 @@ async function sendAlbumDelete(album_delete){
           field: "album",
           action: "delete",
           data: {
-            date:  dayjs(SELECTED_DATE)
+            date:  dayjs(SELECTED_DATE).format("YYYY-MM-DD")
           }
         })
       })

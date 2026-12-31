@@ -19,7 +19,7 @@ services:
     networks:
         - proxy
         - default
-    image: typesense/typesense:0.25.2
+    image: typesense/typesense:30.2
     restart: on-failure
     ports:
       - ${TYPESENSE_PORT:-8108}:8108
@@ -46,7 +46,6 @@ services:
         condition: service_healthy
       typesense:
         condition: service_healthy
-        
 volumes:
   postgres_data:
   typesense_data:
