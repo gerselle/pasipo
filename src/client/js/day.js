@@ -378,13 +378,16 @@ async function sendAlbumDelete(album_delete){
 }
 
 function sendAlbumCopy(album_copy){ 
+  let album_length = 0;
+
   let album_plain = `${dayjs(SELECTED_DATE).format("MM/DD")} - ${SELECTED_ALBUM.name} - ${SELECTED_ALBUM.artists?.[0]?.name || "Unknown Artist"} - ${capitalize(SELECTED_ALBUM.genres?.[0]) || "No Genre"}\n`;
   SELECTED_ALBUM.track_list.forEach((track, index) => {
     album_plain += `${index + 1}. ${track.name} (${dayjs(track.length).format("mm:ss")})\n`;
+    album_length += track.length;
   });
 
   let album_html = 
-  `<tr><th colspan="3">${dayjs(SELECTED_DATE).format("MM/DD")} - ${SELECTED_ALBUM.name} - ${SELECTED_ALBUM.artists?.[0]?.name || "Unknown Artist"} - ${capitalize(SELECTED_ALBUM.genres?.[0]) || "No Genre"}</th></tr>\n\t\t`;
+  `<tr><th colspan="3">${dayjs(SELECTED_DATE).format("MM/DD")} - ${SELECTED_ALBUM.name} - ${SELECTED_ALBUM.artists?.[0]?.name || "Unknown Artist"} - ${capitalize(SELECTED_ALBUM.genres?.[0]) || "No Genre"} - ${dayjs.duration(album_length).format("HH:mm:ss")} </th></tr>\n\t\t`;
   SELECTED_ALBUM.track_list.forEach((track, index) => {
     album_html += ` <tr>
         <td>${index + 1}</td>

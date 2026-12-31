@@ -20,7 +20,7 @@ const sessionStore = require("connect-pg-simple")(session);
 const CLIENT_DIR = path.join(__dirname, "../client");
 
 const app = express();
-app.use(express.static(CLIENT_DIR, { index: false }));
+app.use(express.static(CLIENT_DIR));
 app.use(cors());
 app.use(express.json());
 
